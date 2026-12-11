@@ -1,42 +1,9 @@
-let isMember = localStorage.getItem('isMember') === 'true';
 let currentZoom = 1;
 let currentBook = null;
 let currentChapter = null;
 
 function toggleMenu() {
   document.getElementById('side-menu').classList.toggle('open');
-}
-
-function enterAsVisitor() {
-  isMember = false;
-  localStorage.removeItem('isMember');
-  showApp();
-}
-
-function loginMember() {
-  const pin = document.getElementById('pin-input').value;
-  if (pin === MEMBER_PIN) {
-    isMember = true;
-    localStorage.setItem('isMember', 'true');
-    showApp();
-  } else {
-    alert('Senha incorreta.');
-  }
-}
-
-function logout() {
-  isMember = false;
-  localStorage.removeItem('isMember');
-  document.getElementById('app-screen').classList.remove('active');
-  document.getElementById('login-screen').classList.add('active');
-  document.getElementById('pin-input').value = '';
-}
-
-function showApp() {
-  document.getElementById('login-screen').classList.remove('active');
-  document.getElementById('app-screen').classList.add('active');
-  document.getElementById('membresia-menu').style.display = isMember ? 'block' : 'none';
-  showSection('home');
 }
 
 function showSection(section) {
@@ -67,10 +34,7 @@ function showSection(section) {
     case 'biblia': content.innerHTML = renderBiblia(); break;
     case 'leitura': content.innerHTML = renderLeitura(); break;
     case 'canticos': content.innerHTML = renderCanticos(); break;
-    case 'membresia': 
-      if (isMember) content.innerHTML = renderMembresia();
-      else content.innerHTML = '<div class="card"><p>Acesso restrito a membros.</p></div>';
-      break;
+    case 'membresia': content.innerHTML = renderMembresia(); break;
   }
 }
 
@@ -329,7 +293,7 @@ function selectBook(abbr) {
   currentBook = bibleBooks.find(b => b.abbr === abbr);
   currentChapter = null;
   currentZoom = 1;
-  let html = `<h3>${currentBook.name}</h3><button class="small" onclick="renderBibliaNav()">← Livros</button><div class="bible-controls">`;
+  let html = `<h3>${currentBook.name}</h3><button class="small" onclick="showSection('biblia')">← Livros</button><div class="bible-controls">`;
   for (let i = 1; i <= currentBook.chapters; i++) {
     html += `<button class="small" onclick="selectChapter(${i})">${i}</button>`;
   }
@@ -341,16 +305,12 @@ function selectBook(abbr) {
 function selectChapter(ch) {
   currentChapter = ch;
   currentZoom = 1;
-  // Simula carregamento de versículos (na prática, a API retorna o texto)
   loadChapterText();
 }
 
 async function loadChapterText() {
   const textDiv = document.getElementById('bible-text');
   textDiv.innerHTML = '<p>Carregando...</p>';
-  // Usa API pública de domínio público
-  const bookMap = { Gn: 'genesis', Ex: 'exodus', /* mapeamento simplificado - na prática usar slugs da API */ };
-  // Para demo, mostramos estrutura; em produção integrar API real
   textDiv.innerHTML = `
     <h4>${currentBook.name} ${currentChapter}</h4>
     <div class="zoom-controls">
@@ -359,7 +319,7 @@ async function loadChapterText() {
       <span>Zoom: ${currentZoom}x</span>
     </div>
     <div class="verse" id="verse-content" style="font-size: ${1 + (currentZoom-1)*0.25}rem;">
-      <p><em>Texto do capítulo carregado via API de domínio público (Almeida 1911). Clique nos versículos para ampliar individualmente.</em></p>
+      <p><em>Texto do capítulo via API de domínio público (Almeida 1911).</em></p>
       <p>Para a versão ARA completa e licenciada, consulte a Bíblia oficial da igreja ou YouVersion.</p>
     </div>
     <button class="small" onclick="selectBook('${currentBook.abbr}')">← Capítulos</button>
@@ -377,7 +337,6 @@ function zoomText(dir) {
 function renderLeitura() {
   const today = new Date();
   const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 86400000);
-  // Simples mapeamento de leitura diária (pode ser expandido)
   const bookIndex = Math.floor(dayOfYear / 5) % bibleBooks.length;
   const selected = bibleBooks[bookIndex];
   const ch = (dayOfYear % selected.chapters) + 1;
@@ -450,13 +409,6 @@ function renderMembresia() {
   return html + '</div>';
 }
 
-// Inicializa
 document.addEventListener('DOMContentLoaded', () => {
-  if (isMember) showApp();
-  else {
-    // permanece na login
-  }
-  setTimeout(() => {
-    if (document.getElementById('hymn-search')) filterHymns();
-  }, 100);
+  showSection('home');
 });

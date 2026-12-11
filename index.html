@@ -12,31 +12,10 @@
   <meta name="apple-mobile-web-app-title" content="IP Imbituba">
 </head>
 <body>
-  <div id="login-screen" class="screen active">
-    <div class="login-container">
-      <div class="logo-area">
-        <div class="logo-bush"></div>
-        <h1>IP Imbituba</h1>
-      </div>
-      <p class="theme">Sacerdotes do Mediador Jesus</p>
-      <p>Anuário 2026</p>
-      <div class="login-options">
-        <button onclick="enterAsVisitor()" class="btn-primary">Entrar como Visitante</button>
-        <div class="member-login">
-          <h3>Área de Membros</h3>
-          <input type="password" id="pin-input" maxlength="4" placeholder="Senha de 4 dígitos" inputmode="numeric">
-          <button onclick="loginMember()" class="btn-secondary">Entrar</button>
-          <p class="note">A senha é liberada pelo pastor no código (GitHub).</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="app-screen" class="screen">
+  <div id="app-screen" class="screen active">
     <header>
       <button id="menu-btn" onclick="toggleMenu()">☰</button>
       <h1 id="header-title">IP Imbituba</h1>
-      <button onclick="logout()" class="logout-btn">Sair</button>
     </header>
     <nav id="side-menu" class="side-menu">
       <ul>
@@ -55,7 +34,7 @@
         <li onclick="showSection('biblia')">Bíblia</li>
         <li onclick="showSection('leitura')">Leitura Diária</li>
         <li onclick="showSection('canticos')">Cânticos / Hinos</li>
-        <li id="membresia-menu" onclick="showSection('membresia')" style="display:none;">Membresia</li>
+        <li onclick="showSection('membresia')">Membresia</li>
       </ul>
     </nav>
     <main id="content"></main>
