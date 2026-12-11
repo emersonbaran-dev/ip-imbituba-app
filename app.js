@@ -1,6 +1,7 @@
 let currentZoom = 1;
 let currentBook = null;
 let currentChapter = null;
+let currentVerse = null;
 
 function toggleMenu() {
   document.getElementById('side-menu').classList.toggle('open');
@@ -208,82 +209,83 @@ function renderAvisos() {
 }
 
 const bibleBooks = [
-  { abbr: 'Gn', name: 'Gênesis', chapters: 50, test: 'VT' },
-  { abbr: 'Ex', name: 'Êxodo', chapters: 40, test: 'VT' },
-  { abbr: 'Lv', name: 'Levítico', chapters: 27, test: 'VT' },
-  { abbr: 'Nm', name: 'Números', chapters: 36, test: 'VT' },
-  { abbr: 'Dt', name: 'Deuteronômio', chapters: 34, test: 'VT' },
-  { abbr: 'Js', name: 'Josué', chapters: 24, test: 'VT' },
-  { abbr: 'Jz', name: 'Juízes', chapters: 21, test: 'VT' },
-  { abbr: 'Rt', name: 'Rute', chapters: 4, test: 'VT' },
-  { abbr: '1Sm', name: '1 Samuel', chapters: 31, test: 'VT' },
-  { abbr: '2Sm', name: '2 Samuel', chapters: 24, test: 'VT' },
-  { abbr: '1Rs', name: '1 Reis', chapters: 22, test: 'VT' },
-  { abbr: '2Rs', name: '2 Reis', chapters: 25, test: 'VT' },
-  { abbr: '1Cr', name: '1 Crônicas', chapters: 29, test: 'VT' },
-  { abbr: '2Cr', name: '2 Crônicas', chapters: 36, test: 'VT' },
-  { abbr: 'Ed', name: 'Esdras', chapters: 10, test: 'VT' },
-  { abbr: 'Ne', name: 'Neemias', chapters: 13, test: 'VT' },
-  { abbr: 'Et', name: 'Ester', chapters: 10, test: 'VT' },
-  { abbr: 'Jó', name: 'Jó', chapters: 42, test: 'VT' },
-  { abbr: 'Sl', name: 'Salmos', chapters: 150, test: 'VT' },
-  { abbr: 'Pv', name: 'Provérbios', chapters: 31, test: 'VT' },
-  { abbr: 'Ec', name: 'Eclesiastes', chapters: 12, test: 'VT' },
-  { abbr: 'Ct', name: 'Cânticos', chapters: 8, test: 'VT' },
-  { abbr: 'Is', name: 'Isaías', chapters: 66, test: 'VT' },
-  { abbr: 'Jr', name: 'Jeremias', chapters: 52, test: 'VT' },
-  { abbr: 'Lm', name: 'Lamentações', chapters: 5, test: 'VT' },
-  { abbr: 'Ez', name: 'Ezequiel', chapters: 48, test: 'VT' },
-  { abbr: 'Dn', name: 'Daniel', chapters: 12, test: 'VT' },
-  { abbr: 'Os', name: 'Oseias', chapters: 14, test: 'VT' },
-  { abbr: 'Jl', name: 'Joel', chapters: 3, test: 'VT' },
-  { abbr: 'Am', name: 'Amós', chapters: 9, test: 'VT' },
-  { abbr: 'Ob', name: 'Obadias', chapters: 1, test: 'VT' },
-  { abbr: 'Jn', name: 'Jonas', chapters: 4, test: 'VT' },
-  { abbr: 'Mq', name: 'Miqueias', chapters: 7, test: 'VT' },
-  { abbr: 'Na', name: 'Naum', chapters: 3, test: 'VT' },
-  { abbr: 'Hc', name: 'Habacuque', chapters: 3, test: 'VT' },
-  { abbr: 'Sf', name: 'Sofonias', chapters: 3, test: 'VT' },
-  { abbr: 'Ag', name: 'Ageu', chapters: 2, test: 'VT' },
-  { abbr: 'Zc', name: 'Zacarias', chapters: 14, test: 'VT' },
-  { abbr: 'Ml', name: 'Malaquias', chapters: 4, test: 'VT' },
-  { abbr: 'Mt', name: 'Mateus', chapters: 28, test: 'NT' },
-  { abbr: 'Mc', name: 'Marcos', chapters: 16, test: 'NT' },
-  { abbr: 'Lc', name: 'Lucas', chapters: 24, test: 'NT' },
-  { abbr: 'Jo', name: 'João', chapters: 21, test: 'NT' },
-  { abbr: 'At', name: 'Atos', chapters: 28, test: 'NT' },
-  { abbr: 'Rm', name: 'Romanos', chapters: 16, test: 'NT' },
-  { abbr: '1Co', name: '1 Coríntios', chapters: 16, test: 'NT' },
-  { abbr: '2Co', name: '2 Coríntios', chapters: 13, test: 'NT' },
-  { abbr: 'Gl', name: 'Gálatas', chapters: 6, test: 'NT' },
-  { abbr: 'Ef', name: 'Efésios', chapters: 6, test: 'NT' },
-  { abbr: 'Fp', name: 'Filipenses', chapters: 4, test: 'NT' },
-  { abbr: 'Cl', name: 'Colossenses', chapters: 4, test: 'NT' },
-  { abbr: '1Ts', name: '1 Tessalonicenses', chapters: 5, test: 'NT' },
-  { abbr: '2Ts', name: '2 Tessalonicenses', chapters: 3, test: 'NT' },
-  { abbr: '1Tm', name: '1 Timóteo', chapters: 6, test: 'NT' },
-  { abbr: '2Tm', name: '2 Timóteo', chapters: 4, test: 'NT' },
-  { abbr: 'Tt', name: 'Tito', chapters: 3, test: 'NT' },
-  { abbr: 'Fm', name: 'Filemom', chapters: 1, test: 'NT' },
-  { abbr: 'Hb', name: 'Hebreus', chapters: 13, test: 'NT' },
-  { abbr: 'Tg', name: 'Tiago', chapters: 5, test: 'NT' },
-  { abbr: '1Pe', name: '1 Pedro', chapters: 5, test: 'NT' },
-  { abbr: '2Pe', name: '2 Pedro', chapters: 3, test: 'NT' },
-  { abbr: '1Jo', name: '1 João', chapters: 5, test: 'NT' },
-  { abbr: '2Jo', name: '2 João', chapters: 1, test: 'NT' },
-  { abbr: '3Jo', name: '3 João', chapters: 1, test: 'NT' },
-  { abbr: 'Jd', name: 'Judas', chapters: 1, test: 'NT' },
-  { abbr: 'Ap', name: 'Apocalipse', chapters: 22, test: 'NT' }
+  { abbr: 'Gn', name: 'Gênesis', api: 'genesis', chapters: 50, test: 'VT' },
+  { abbr: 'Ex', name: 'Êxodo', api: 'exodus', chapters: 40, test: 'VT' },
+  { abbr: 'Lv', name: 'Levítico', api: 'leviticus', chapters: 27, test: 'VT' },
+  { abbr: 'Nm', name: 'Números', api: 'numbers', chapters: 36, test: 'VT' },
+  { abbr: 'Dt', name: 'Deuteronômio', api: 'deuteronomy', chapters: 34, test: 'VT' },
+  { abbr: 'Js', name: 'Josué', api: 'joshua', chapters: 24, test: 'VT' },
+  { abbr: 'Jz', name: 'Juízes', api: 'judges', chapters: 21, test: 'VT' },
+  { abbr: 'Rt', name: 'Rute', api: 'ruth', chapters: 4, test: 'VT' },
+  { abbr: '1Sm', name: '1 Samuel', api: '1samuel', chapters: 31, test: 'VT' },
+  { abbr: '2Sm', name: '2 Samuel', api: '2samuel', chapters: 24, test: 'VT' },
+  { abbr: '1Rs', name: '1 Reis', api: '1kings', chapters: 22, test: 'VT' },
+  { abbr: '2Rs', name: '2 Reis', api: '2kings', chapters: 25, test: 'VT' },
+  { abbr: '1Cr', name: '1 Crônicas', api: '1chronicles', chapters: 29, test: 'VT' },
+  { abbr: '2Cr', name: '2 Crônicas', api: '2chronicles', chapters: 36, test: 'VT' },
+  { abbr: 'Ed', name: 'Esdras', api: 'ezra', chapters: 10, test: 'VT' },
+  { abbr: 'Ne', name: 'Neemias', api: 'nehemiah', chapters: 13, test: 'VT' },
+  { abbr: 'Et', name: 'Ester', api: 'esther', chapters: 10, test: 'VT' },
+  { abbr: 'Jó', name: 'Jó', api: 'job', chapters: 42, test: 'VT' },
+  { abbr: 'Sl', name: 'Salmos', api: 'psalms', chapters: 150, test: 'VT' },
+  { abbr: 'Pv', name: 'Provérbios', api: 'proverbs', chapters: 31, test: 'VT' },
+  { abbr: 'Ec', name: 'Eclesiastes', api: 'ecclesiastes', chapters: 12, test: 'VT' },
+  { abbr: 'Ct', name: 'Cânticos', api: 'songofsolomon', chapters: 8, test: 'VT' },
+  { abbr: 'Is', name: 'Isaías', api: 'isaiah', chapters: 66, test: 'VT' },
+  { abbr: 'Jr', name: 'Jeremias', api: 'jeremiah', chapters: 52, test: 'VT' },
+  { abbr: 'Lm', name: 'Lamentações', api: 'lamentations', chapters: 5, test: 'VT' },
+  { abbr: 'Ez', name: 'Ezequiel', api: 'ezekiel', chapters: 48, test: 'VT' },
+  { abbr: 'Dn', name: 'Daniel', api: 'daniel', chapters: 12, test: 'VT' },
+  { abbr: 'Os', name: 'Oseias', api: 'hosea', chapters: 14, test: 'VT' },
+  { abbr: 'Jl', name: 'Joel', api: 'joel', chapters: 3, test: 'VT' },
+  { abbr: 'Am', name: 'Amós', api: 'amos', chapters: 9, test: 'VT' },
+  { abbr: 'Ob', name: 'Obadias', api: 'obadiah', chapters: 1, test: 'VT' },
+  { abbr: 'Jn', name: 'Jonas', api: 'jonah', chapters: 4, test: 'VT' },
+  { abbr: 'Mq', name: 'Miqueias', api: 'micah', chapters: 7, test: 'VT' },
+  { abbr: 'Na', name: 'Naum', api: 'nahum', chapters: 3, test: 'VT' },
+  { abbr: 'Hc', name: 'Habacuque', api: 'habakkuk', chapters: 3, test: 'VT' },
+  { abbr: 'Sf', name: 'Sofonias', api: 'zephaniah', chapters: 3, test: 'VT' },
+  { abbr: 'Ag', name: 'Ageu', api: 'haggai', chapters: 2, test: 'VT' },
+  { abbr: 'Zc', name: 'Zacarias', api: 'zechariah', chapters: 14, test: 'VT' },
+  { abbr: 'Ml', name: 'Malaquias', api: 'malachi', chapters: 4, test: 'VT' },
+  { abbr: 'Mt', name: 'Mateus', api: 'matthew', chapters: 28, test: 'NT' },
+  { abbr: 'Mc', name: 'Marcos', api: 'mark', chapters: 16, test: 'NT' },
+  { abbr: 'Lc', name: 'Lucas', api: 'luke', chapters: 24, test: 'NT' },
+  { abbr: 'Jo', name: 'João', api: 'john', chapters: 21, test: 'NT' },
+  { abbr: 'At', name: 'Atos', api: 'acts', chapters: 28, test: 'NT' },
+  { abbr: 'Rm', name: 'Romanos', api: 'romans', chapters: 16, test: 'NT' },
+  { abbr: '1Co', name: '1 Coríntios', api: '1corinthians', chapters: 16, test: 'NT' },
+  { abbr: '2Co', name: '2 Coríntios', api: '2corinthians', chapters: 13, test: 'NT' },
+  { abbr: 'Gl', name: 'Gálatas', api: 'galatians', chapters: 6, test: 'NT' },
+  { abbr: 'Ef', name: 'Efésios', api: 'ephesians', chapters: 6, test: 'NT' },
+  { abbr: 'Fp', name: 'Filipenses', api: 'philippians', chapters: 4, test: 'NT' },
+  { abbr: 'Cl', name: 'Colossenses', api: 'colossians', chapters: 4, test: 'NT' },
+  { abbr: '1Ts', name: '1 Tessalonicenses', api: '1thessalonians', chapters: 5, test: 'NT' },
+  { abbr: '2Ts', name: '2 Tessalonicenses', api: '2thessalonians', chapters: 3, test: 'NT' },
+  { abbr: '1Tm', name: '1 Timóteo', api: '1timothy', chapters: 6, test: 'NT' },
+  { abbr: '2Tm', name: '2 Timóteo', api: '2timothy', chapters: 4, test: 'NT' },
+  { abbr: 'Tt', name: 'Tito', api: 'titus', chapters: 3, test: 'NT' },
+  { abbr: 'Fm', name: 'Filemom', api: 'philemon', chapters: 1, test: 'NT' },
+  { abbr: 'Hb', name: 'Hebreus', api: 'hebrews', chapters: 13, test: 'NT' },
+  { abbr: 'Tg', name: 'Tiago', api: 'james', chapters: 5, test: 'NT' },
+  { abbr: '1Pe', name: '1 Pedro', api: '1peter', chapters: 5, test: 'NT' },
+  { abbr: '2Pe', name: '2 Pedro', api: '2peter', chapters: 3, test: 'NT' },
+  { abbr: '1Jo', name: '1 João', api: '1john', chapters: 5, test: 'NT' },
+  { abbr: '2Jo', name: '2 João', api: '2john', chapters: 1, test: 'NT' },
+  { abbr: '3Jo', name: '3 João', api: '3john', chapters: 1, test: 'NT' },
+  { abbr: 'Jd', name: 'Judas', api: 'jude', chapters: 1, test: 'NT' },
+  { abbr: 'Ap', name: 'Apocalipse', api: 'revelation', chapters: 22, test: 'NT' }
 ];
 
 function renderBiblia() {
+  currentBook = null; currentChapter = null; currentVerse = null;
   const vt = bibleBooks.filter(b => b.test === 'VT');
   const nt = bibleBooks.filter(b => b.test === 'NT');
   let html = '<div class="card"><h2>Bíblia</h2>';
-  html += '<p class="note">Nota: A ARA (Revista e Atualizada) é protegida por direitos autorais. Esta versão usa Almeida 1911 (domínio público) via API. Para ARA oficial use YouVersion ou hinário/Bíblia licenciada da igreja.</p>';
-  html += '<h3>Antigo Testamento</h3><div class="bible-controls" id="vt-books">';
+  html += '<p class="note">Versão baseada em Almeida (Bíblia Livre / domínio público). A ARA oficial é protegida por direitos autorais.</p>';
+  html += '<h3>Antigo Testamento</h3><div class="bible-controls">';
   vt.forEach(b => html += `<button class="small" onclick="selectBook('${b.abbr}')">${b.abbr}</button>`);
-  html += '</div><h3>Novo Testamento</h3><div class="bible-controls" id="nt-books">';
+  html += '</div><h3>Novo Testamento</h3><div class="bible-controls">';
   nt.forEach(b => html += `<button class="small" onclick="selectBook('${b.abbr}')">${b.abbr}</button>`);
   html += '</div><div id="bible-nav"></div><div id="bible-text"></div></div>';
   return html;
@@ -292,44 +294,59 @@ function renderBiblia() {
 function selectBook(abbr) {
   currentBook = bibleBooks.find(b => b.abbr === abbr);
   currentChapter = null;
+  currentVerse = null;
   currentZoom = 1;
   let html = `<h3>${currentBook.name}</h3><button class="small" onclick="showSection('biblia')">← Livros</button><div class="bible-controls">`;
   for (let i = 1; i <= currentBook.chapters; i++) {
     html += `<button class="small" onclick="selectChapter(${i})">${i}</button>`;
   }
-  html += '</div><div id="bible-text"></div>';
+  html += '</div>';
   document.getElementById('bible-nav').innerHTML = html;
   document.getElementById('bible-text').innerHTML = '';
 }
 
-function selectChapter(ch) {
+async function selectChapter(ch) {
   currentChapter = ch;
+  currentVerse = null;
   currentZoom = 1;
-  loadChapterText();
+  const textDiv = document.getElementById('bible-text');
+  textDiv.innerHTML = '<p>Carregando versículos...</p>';
+  try {
+    const res = await fetch(`https://api.midvash.com/v1/almeida-livre/${currentBook.api}/${ch}`);
+    const data = await res.json();
+    if (!data.data || !data.data.verses) throw new Error('sem dados');
+    let html = `<h4>${currentBook.name} ${ch}</h4><button class="small" onclick="selectBook('${currentBook.abbr}')">← Capítulos</button><div class="bible-controls">`;
+    data.data.verses.forEach(v => {
+      html += `<button class="small" onclick="selectVerse(${v.verse}, '${(v.text || '').replace(/'/g, "\\'")}')">${v.verse}</button>`;
+    });
+    html += '</div>';
+    document.getElementById('bible-nav').innerHTML = html;
+    textDiv.innerHTML = '';
+  } catch (e) {
+    textDiv.innerHTML = '<p>Erro ao carregar o capítulo. Verifique a conexão.</p>';
+  }
 }
 
-async function loadChapterText() {
+function selectVerse(verseNum, verseText) {
+  currentVerse = verseNum;
+  currentZoom = 1;
   const textDiv = document.getElementById('bible-text');
-  textDiv.innerHTML = '<p>Carregando...</p>';
   textDiv.innerHTML = `
-    <h4>${currentBook.name} ${currentChapter}</h4>
+    <h4>${currentBook.name} ${currentChapter}:${verseNum}</h4>
     <div class="zoom-controls">
       <button onclick="zoomText(-1)">A-</button>
       <button onclick="zoomText(1)">A+</button>
-      <span>Zoom: ${currentZoom}x</span>
+      <span>Zoom: 1x</span>
     </div>
-    <div class="verse" id="verse-content" style="font-size: ${1 + (currentZoom-1)*0.25}rem;">
-      <p><em>Texto do capítulo via API de domínio público (Almeida 1911).</em></p>
-      <p>Para a versão ARA completa e licenciada, consulte a Bíblia oficial da igreja ou YouVersion.</p>
-    </div>
-    <button class="small" onclick="selectBook('${currentBook.abbr}')">← Capítulos</button>
+    <div class="verse" id="verse-content" style="font-size:1.1rem;">${verseText}</div>
+    <button class="small" onclick="selectChapter(${currentChapter})">← Versículos</button>
   `;
 }
 
 function zoomText(dir) {
   currentZoom = Math.max(1, Math.min(4, currentZoom + dir));
   const el = document.getElementById('verse-content');
-  if (el) el.style.fontSize = `${1 + (currentZoom-1)*0.25}rem`;
+  if (el) el.style.fontSize = `${1.1 + (currentZoom-1)*0.35}rem`;
   const span = document.querySelector('.zoom-controls span');
   if (span) span.textContent = `Zoom: ${currentZoom}x`;
 }
@@ -357,7 +374,7 @@ function renderCanticos() {
   return `
     <div class="card">
       <h2>Cânticos / Hinos</h2>
-      <p class="note">Lista de títulos do Anuário e hinário. As letras completas são protegidas; consulte o Novo Cântico ou hinário autorizado da igreja para uso interno.</p>
+      <p class="note">Lista de títulos do Anuário. Consulte o hinário autorizado para as letras (uso interno).</p>
       <input type="search" id="hymn-search" placeholder="Buscar hino..." oninput="filterHymns()">
       <div id="hymn-list"></div>
       <div id="hymn-view"></div>
@@ -368,8 +385,8 @@ function renderCanticos() {
 function filterHymns() {
   const q = document.getElementById('hymn-search').value.toLowerCase();
   const list = document.getElementById('hymn-list');
-  const filtered = songTitles.filter(s => s.toLowerCase().includes(q));
-  list.innerHTML = filtered.slice(0, 30).map(s => `<button class="small" style="display:block; width:100%; text-align:left; margin:0.2rem 0;" onclick="showHymn('${s.replace(/'/g, "\\'")}')">${s}</button>`).join('');
+  const filtered = (typeof songTitles !== 'undefined' ? songTitles : []).filter(s => s.toLowerCase().includes(q));
+  list.innerHTML = filtered.slice(0, 40).map(s => `<button class="small" style="display:block; width:100%; text-align:left; margin:0.2rem 0;" onclick="showHymn('${s.replace(/'/g, "\\'")}')">${s}</button>`).join('') || '<p>Nenhum hino encontrado.</p>';
 }
 
 function showHymn(title) {
@@ -382,8 +399,7 @@ function showHymn(title) {
       <span>Zoom: 1x</span>
     </div>
     <div class="hymn-text" id="hymn-content" style="font-size:1rem;">
-      <p><em>Letra completa disponível no hinário Novo Cântico ou material autorizado da igreja. Uso interno exclusivo.</em></p>
-      <p>Título selecionado para consulta rápida.</p>
+      <p><em>Letra completa no hinário Novo Cântico ou material autorizado da igreja.</em></p>
     </div>
     <button class="small" onclick="document.getElementById('hymn-view').innerHTML=''">← Voltar</button>
   `;
