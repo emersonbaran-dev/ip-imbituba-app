@@ -1,6 +1,6 @@
 // Dados do Anuário 2026 - Igreja Presbiteriana de Imbituba
 // PIN de membros: altere este valor e faça commit no GitHub para liberar/alterar senha
-const MEMBER_PIN = "1234"; // <-- Altere aqui a senha de 4 dígitos para membros
+const MEMBER_PIN = "4321"; // <-- Altere aqui a senha de 4 dígitos para membros
 
 const churchInfo = {
   name: "Igreja Presbiteriana de Imbituba",
