@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>IP Imbituba - App 2026</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1a365d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="IP Imbituba">
+</head>
+<body>
+  <div id="login-screen" class="screen active">
+    <div class="login-container">
+      <h1>IP Imbituba</h1>
+      <p class="theme">Sacerdotes do Mediador Jesus</p>
+      <p>Anuário 2026</p>
+      <div class="login-options">
+        <button onclick="enterAsVisitor()" class="btn-primary">Entrar como Visitante</button>
+        <div class="member-login">
+          <h3>Área de Membros</h3>
+          <input type="password" id="pin-input" maxlength="4" placeholder="Senha de 4 dígitos" inputmode="numeric" pattern="[0-9]*">
+          <button onclick="loginMember()" class="btn-secondary">Entrar</button>
+          <p class="note">A senha é liberada pelo pastor no código do app (GitHub).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-screen" class="screen">
+    <header>
+      <button id="menu-btn" onclick="toggleMenu()">☰</button>
+      <h1 id="header-title">IP Imbituba</h1>
+      <button onclick="logout()" class="logout-btn">Sair</button>
+    </header>
+    <nav id="side-menu" class="side-menu">
+      <ul>
+        <li onclick="showSection('home')">Início</li>
+        <li onclick="showSection('pastoral')">Palavra Pastoral</li>
+        <li onclick="showSection('tema')">Tema, Missão e Objetivo</li>
+        <li onclick="showSection('doutrina')">Princípios Doutrinários</li>
+        <li onclick="showSection('situacao')">Situação Atual</li>
+        <li onclick="showSection('objetivos')">Objetivos e Fases</li>
+        <li onclick="showSection('estrategia')">Estratégia Anual</li>
+        <li onclick="showSection('lideranca')">Liderança 2026</li>
+        <li onclick="showSection('dinamica')">Dinâmica Semanal</li>
+        <li onclick="showSection('agenda')">Agenda 2026</li>
+        <li onclick="showSection('calendario')">Calendário</li>
+        <li onclick="showSection('avisos')">Avisos do Pastor</li>
+        <li onclick="showSection('biblia')">Bíblia</li>
+        <li onclick="showSection('leitura')">Leitura Diária</li>
+        <li onclick="showSection('canticos')">Cânticos</li>
+        <li id="membresia-menu" onclick="showSection('membresia')" style="display:none;">Membresia</li>
+      </ul>
+    </nav>
+    <main id="content">
+      <!-- Conteúdo dinâmico -->
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
