@@ -208,147 +208,95 @@ function renderAvisos() {
   return html + '</div>';
 }
 
-const bibleBooks = [
-  { abbr: 'Gn', name: 'Gênesis', api: 'genesis', chapters: 50, test: 'VT' },
-  { abbr: 'Ex', name: 'Êxodo', api: 'exodus', chapters: 40, test: 'VT' },
-  { abbr: 'Lv', name: 'Levítico', api: 'leviticus', chapters: 27, test: 'VT' },
-  { abbr: 'Nm', name: 'Números', api: 'numbers', chapters: 36, test: 'VT' },
-  { abbr: 'Dt', name: 'Deuteronômio', api: 'deuteronomy', chapters: 34, test: 'VT' },
-  { abbr: 'Js', name: 'Josué', api: 'joshua', chapters: 24, test: 'VT' },
-  { abbr: 'Jz', name: 'Juízes', api: 'judges', chapters: 21, test: 'VT' },
-  { abbr: 'Rt', name: 'Rute', api: 'ruth', chapters: 4, test: 'VT' },
-  { abbr: '1Sm', name: '1 Samuel', api: '1samuel', chapters: 31, test: 'VT' },
-  { abbr: '2Sm', name: '2 Samuel', api: '2samuel', chapters: 24, test: 'VT' },
-  { abbr: '1Rs', name: '1 Reis', api: '1kings', chapters: 22, test: 'VT' },
-  { abbr: '2Rs', name: '2 Reis', api: '2kings', chapters: 25, test: 'VT' },
-  { abbr: '1Cr', name: '1 Crônicas', api: '1chronicles', chapters: 29, test: 'VT' },
-  { abbr: '2Cr', name: '2 Crônicas', api: '2chronicles', chapters: 36, test: 'VT' },
-  { abbr: 'Ed', name: 'Esdras', api: 'ezra', chapters: 10, test: 'VT' },
-  { abbr: 'Ne', name: 'Neemias', api: 'nehemiah', chapters: 13, test: 'VT' },
-  { abbr: 'Et', name: 'Ester', api: 'esther', chapters: 10, test: 'VT' },
-  { abbr: 'Jó', name: 'Jó', api: 'job', chapters: 42, test: 'VT' },
-  { abbr: 'Sl', name: 'Salmos', api: 'psalms', chapters: 150, test: 'VT' },
-  { abbr: 'Pv', name: 'Provérbios', api: 'proverbs', chapters: 31, test: 'VT' },
-  { abbr: 'Ec', name: 'Eclesiastes', api: 'ecclesiastes', chapters: 12, test: 'VT' },
-  { abbr: 'Ct', name: 'Cânticos', api: 'songofsolomon', chapters: 8, test: 'VT' },
-  { abbr: 'Is', name: 'Isaías', api: 'isaiah', chapters: 66, test: 'VT' },
-  { abbr: 'Jr', name: 'Jeremias', api: 'jeremiah', chapters: 52, test: 'VT' },
-  { abbr: 'Lm', name: 'Lamentações', api: 'lamentations', chapters: 5, test: 'VT' },
-  { abbr: 'Ez', name: 'Ezequiel', api: 'ezekiel', chapters: 48, test: 'VT' },
-  { abbr: 'Dn', name: 'Daniel', api: 'daniel', chapters: 12, test: 'VT' },
-  { abbr: 'Os', name: 'Oseias', api: 'hosea', chapters: 14, test: 'VT' },
-  { abbr: 'Jl', name: 'Joel', api: 'joel', chapters: 3, test: 'VT' },
-  { abbr: 'Am', name: 'Amós', api: 'amos', chapters: 9, test: 'VT' },
-  { abbr: 'Ob', name: 'Obadias', api: 'obadiah', chapters: 1, test: 'VT' },
-  { abbr: 'Jn', name: 'Jonas', api: 'jonah', chapters: 4, test: 'VT' },
-  { abbr: 'Mq', name: 'Miqueias', api: 'micah', chapters: 7, test: 'VT' },
-  { abbr: 'Na', name: 'Naum', api: 'nahum', chapters: 3, test: 'VT' },
-  { abbr: 'Hc', name: 'Habacuque', api: 'habakkuk', chapters: 3, test: 'VT' },
-  { abbr: 'Sf', name: 'Sofonias', api: 'zephaniah', chapters: 3, test: 'VT' },
-  { abbr: 'Ag', name: 'Ageu', api: 'haggai', chapters: 2, test: 'VT' },
-  { abbr: 'Zc', name: 'Zacarias', api: 'zechariah', chapters: 14, test: 'VT' },
-  { abbr: 'Ml', name: 'Malaquias', api: 'malachi', chapters: 4, test: 'VT' },
-  { abbr: 'Mt', name: 'Mateus', api: 'matthew', chapters: 28, test: 'NT' },
-  { abbr: 'Mc', name: 'Marcos', api: 'mark', chapters: 16, test: 'NT' },
-  { abbr: 'Lc', name: 'Lucas', api: 'luke', chapters: 24, test: 'NT' },
-  { abbr: 'Jo', name: 'João', api: 'john', chapters: 21, test: 'NT' },
-  { abbr: 'At', name: 'Atos', api: 'acts', chapters: 28, test: 'NT' },
-  { abbr: 'Rm', name: 'Romanos', api: 'romans', chapters: 16, test: 'NT' },
-  { abbr: '1Co', name: '1 Coríntios', api: '1corinthians', chapters: 16, test: 'NT' },
-  { abbr: '2Co', name: '2 Coríntios', api: '2corinthians', chapters: 13, test: 'NT' },
-  { abbr: 'Gl', name: 'Gálatas', api: 'galatians', chapters: 6, test: 'NT' },
-  { abbr: 'Ef', name: 'Efésios', api: 'ephesians', chapters: 6, test: 'NT' },
-  { abbr: 'Fp', name: 'Filipenses', api: 'philippians', chapters: 4, test: 'NT' },
-  { abbr: 'Cl', name: 'Colossenses', api: 'colossians', chapters: 4, test: 'NT' },
-  { abbr: '1Ts', name: '1 Tessalonicenses', api: '1thessalonians', chapters: 5, test: 'NT' },
-  { abbr: '2Ts', name: '2 Tessalonicenses', api: '2thessalonians', chapters: 3, test: 'NT' },
-  { abbr: '1Tm', name: '1 Timóteo', api: '1timothy', chapters: 6, test: 'NT' },
-  { abbr: '2Tm', name: '2 Timóteo', api: '2timothy', chapters: 4, test: 'NT' },
-  { abbr: 'Tt', name: 'Tito', api: 'titus', chapters: 3, test: 'NT' },
-  { abbr: 'Fm', name: 'Filemom', api: 'philemon', chapters: 1, test: 'NT' },
-  { abbr: 'Hb', name: 'Hebreus', api: 'hebrews', chapters: 13, test: 'NT' },
-  { abbr: 'Tg', name: 'Tiago', api: 'james', chapters: 5, test: 'NT' },
-  { abbr: '1Pe', name: '1 Pedro', api: '1peter', chapters: 5, test: 'NT' },
-  { abbr: '2Pe', name: '2 Pedro', api: '2peter', chapters: 3, test: 'NT' },
-  { abbr: '1Jo', name: '1 João', api: '1john', chapters: 5, test: 'NT' },
-  { abbr: '2Jo', name: '2 João', api: '2john', chapters: 1, test: 'NT' },
-  { abbr: '3Jo', name: '3 João', api: '3john', chapters: 1, test: 'NT' },
-  { abbr: 'Jd', name: 'Judas', api: 'jude', chapters: 1, test: 'NT' },
-  { abbr: 'Ap', name: 'Apocalipse', api: 'revelation', chapters: 22, test: 'NT' }
-];
+const ABBRS = ["Gn","Ex","Lv","Nm","Dt","Js","Jz","Rt","1Sm","2Sm","1Rs","2Rs","1Cr","2Cr","Ed","Ne","Et","Jó","Sl","Pv","Ec","Ct","Is","Jr","Lm","Ez","Dn","Os","Jl","Am","Ob","Jn","Mq","Na","Hc","Sf","Ag","Zc","Ml","Mt","Mc","Lc","Jo","At","Rm","1Co","2Co","Gl","Ef","Fp","Cl","1Ts","2Ts","1Tm","2Tm","Tt","Fm","Hb","Tg","1Pe","2Pe","1Jo","2Jo","3Jo","Jd","Ap"];
+bibleBooks.forEach((book, index) => {
+  book.abbr = ABBRS[index];
+  book.test = index < 39 ? "VT" : "NT";
+});
+
+let chapterVerses = [];
 
 function renderBiblia() {
-  currentBook = null; currentChapter = null; currentVerse = null;
-  const vt = bibleBooks.filter(b => b.test === 'VT');
-  const nt = bibleBooks.filter(b => b.test === 'NT');
-  let html = '<div class="card"><h2>Bíblia</h2>';
-  html += '<p class="note">Versão baseada em Almeida (Bíblia Livre / domínio público). A ARA oficial é protegida por direitos autorais.</p>';
-  html += '<h3>Antigo Testamento</h3><div class="bible-controls">';
-  vt.forEach(b => html += `<button class="small" onclick="selectBook('${b.abbr}')">${b.abbr}</button>`);
-  html += '</div><h3>Novo Testamento</h3><div class="bible-controls">';
-  nt.forEach(b => html += `<button class="small" onclick="selectBook('${b.abbr}')">${b.abbr}</button>`);
-  html += '</div><div id="bible-nav"></div><div id="bible-text"></div></div>';
-  return html;
+  currentBook = null;
+  currentChapter = null;
+  currentVerse = null;
+  const vt = bibleBooks.filter((b) => b.test === "VT");
+  const nt = bibleBooks.filter((b) => b.test === "NT");
+  const buttons = (list) => list.map((b) => `<button type="button" class="small" onclick="selectBook('${b.abbr}')">${b.abbr}</button>`).join("");
+  return `<div class="card"><h2>Bíblia</h2>
+    <p class="note">Texto da Bíblia Livre, baseada em Almeida (uso livre, com atribuição). A Revista e Atualizada (ARA) é protegida e não pode ser copiada neste app.</p>
+    <h3>Antigo Testamento</h3><div class="bible-controls">${buttons(vt)}</div>
+    <h3>Novo Testamento</h3><div class="bible-controls">${buttons(nt)}</div>
+    <div id="bible-nav"></div><div id="bible-text"></div></div>`;
 }
 
 function selectBook(abbr) {
-  currentBook = bibleBooks.find(b => b.abbr === abbr);
+  currentBook = bibleBooks.find((b) => b.abbr === abbr);
   currentChapter = null;
   currentVerse = null;
+  chapterVerses = [];
   currentZoom = 1;
-  let html = `<h3>${currentBook.name}</h3><button class="small" onclick="showSection('biblia')">← Livros</button><div class="bible-controls">`;
-  for (let i = 1; i <= currentBook.chapters; i++) {
-    html += `<button class="small" onclick="selectChapter(${i})">${i}</button>`;
-  }
-  html += '</div>';
-  document.getElementById('bible-nav').innerHTML = html;
-  document.getElementById('bible-text').innerHTML = '';
+  let html = `<h3>${currentBook.name}</h3><button type="button" class="small" onclick="showSection('biblia')">← Livros</button><div class="bible-controls">`;
+  for (let i = 1; i <= currentBook.chapters; i++) html += `<button type="button" class="small" onclick="selectChapter(${i})">${i}</button>`;
+  html += "</div>";
+  document.getElementById("bible-nav").innerHTML = html;
+  document.getElementById("bible-text").innerHTML = "";
 }
 
 async function selectChapter(ch) {
   currentChapter = ch;
   currentVerse = null;
   currentZoom = 1;
-  const textDiv = document.getElementById('bible-text');
-  textDiv.innerHTML = '<p>Carregando versículos...</p>';
+  chapterVerses = [];
+  const textDiv = document.getElementById("bible-text");
+  textDiv.innerHTML = "<p>Carregando versículos...</p>";
   try {
     const res = await fetch(`https://api.midvash.com/v1/almeida-livre/${currentBook.api}/${ch}`);
+    if (!res.ok) throw new Error("http");
     const data = await res.json();
-    if (!data.data || !data.data.verses) throw new Error('sem dados');
-    let html = `<h4>${currentBook.name} ${ch}</h4><button class="small" onclick="selectBook('${currentBook.abbr}')">← Capítulos</button><div class="bible-controls">`;
-    data.data.verses.forEach(v => {
-      html += `<button class="small" onclick="selectVerse(${v.verse}, '${(v.text || '').replace(/'/g, "\\'")}')">${v.verse}</button>`;
-    });
-    html += '</div>';
-    document.getElementById('bible-nav').innerHTML = html;
-    textDiv.innerHTML = '';
-  } catch (e) {
-    textDiv.innerHTML = '<p>Erro ao carregar o capítulo. Verifique a conexão.</p>';
+    const verses = data && data.data && data.data.verses;
+    if (!Array.isArray(verses) || !verses.length) throw new Error("vazio");
+    chapterVerses = verses;
+    let html = `<h3>${currentBook.name} ${ch}</h3><button type="button" class="small" onclick="selectBook('${currentBook.abbr}')">← Capítulos</button><div class="bible-controls">`;
+    verses.forEach((_, i) => { html += `<button type="button" class="small" onclick="selectVerse(${i})">${i + 1}</button>`; });
+    html += "</div>";
+    document.getElementById("bible-nav").innerHTML = html;
+    textDiv.innerHTML = "";
+  } catch (err) {
+    textDiv.innerHTML = `<p>Não foi possível carregar este capítulo.</p><button type="button" class="small" onclick="selectChapter(${ch})">Tentar de novo</button>`;
   }
 }
 
-function selectVerse(verseNum, verseText) {
-  currentVerse = verseNum;
+function selectVerse(index) {
+  currentVerse = index;
   currentZoom = 1;
-  const textDiv = document.getElementById('bible-text');
-  textDiv.innerHTML = `
-    <h4>${currentBook.name} ${currentChapter}:${verseNum}</h4>
+  const text = chapterVerses[index] || "";
+  document.getElementById("bible-text").innerHTML = `
+    <h4>${currentBook.name} ${currentChapter}:${index + 1}</h4>
     <div class="zoom-controls">
-      <button onclick="zoomText(-1)">A-</button>
-      <button onclick="zoomText(1)">A+</button>
+      <button type="button" onclick="zoomText(-1)">A-</button>
+      <button type="button" onclick="zoomText(1)">A+</button>
       <span>Zoom: 1x</span>
     </div>
-    <div class="verse" id="verse-content" style="font-size:1.1rem;">${verseText}</div>
-    <button class="small" onclick="selectChapter(${currentChapter})">← Versículos</button>
-  `;
+    <div class="verse" id="verse-content">${escapeHtml(text)}</div>
+    <button type="button" class="small" onclick="selectChapter(${currentChapter})">← Versículos</button>`;
 }
 
 function zoomText(dir) {
   currentZoom = Math.max(1, Math.min(4, currentZoom + dir));
-  const el = document.getElementById('verse-content');
-  if (el) el.style.fontSize = `${1.1 + (currentZoom-1)*0.35}rem`;
-  const span = document.querySelector('.zoom-controls span');
+  const el = document.getElementById("verse-content");
+  if (el) el.style.fontSize = `${1 + (currentZoom - 1) * 0.45}rem`;
+  const span = document.querySelector(".zoom-controls span");
   if (span) span.textContent = `Zoom: ${currentZoom}x`;
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"]/g, (ch) => ({
+    "&": "\u0026amp;",
+    "<": "\u0026lt;",
+    ">": "\u0026gt;",
+    '"': "\u0026quot;"
+  }[ch]));
 }
 
 function renderLeitura() {
@@ -425,6 +373,12 @@ function renderMembresia() {
   return html + '</div>';
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  showSection('home');
-});
+function boot() {
+  try { showSection('home'); }
+  catch (err) {
+    const content = document.getElementById('content');
+    if (content) content.innerHTML = '<div class="card"><p>Erro ao abrir: ' + escapeHtml(err && err.message) + '</p></div>';
+  }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();

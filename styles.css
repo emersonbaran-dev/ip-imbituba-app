@@ -103,7 +103,7 @@ main { padding: 1rem; padding-bottom: 2rem; }
 .month-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0; }
 .month-tabs button { flex: 1 1 30%; font-size: 0.85rem; padding: 0.5rem; }
 
-.bible-controls, .hymn-controls { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1rem; }
+.bible-controls, .hymn-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
 select, input[type="search"] { padding: 0.7rem; border-radius: 6px; border: 1px solid #ccc; font-size: 1rem; }
 
 .verse, .hymn-text {
