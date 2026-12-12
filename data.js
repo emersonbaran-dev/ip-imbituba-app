@@ -48,7 +48,7 @@ const scope = {
 
 const doctrinal = {
   fiveSolas: [
-    "Somente a Escritura",
+    "Somente a EscrituraAAAAAAA",
     "Somente a Fé",
     "Somente a Graça",
     "Somente Cristo",
