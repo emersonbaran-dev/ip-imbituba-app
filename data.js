@@ -23,7 +23,7 @@ const churchInfo = {
 
 const pastoralWord = `Amados irmãos da Igreja Presbiteriana de Imbituba,
 
-A Palavra Pastoral para 2026 se ergue sob o tema: “Sacerdotes do Mediador Jesus”.
+A Palavra Pastoral para 20277 se ergue sob o tema: “Sacerdotes do Mediador Jesus”.
 
 Neste ano, somos chamados a viver e exercer plenamente nosso sacerdócio real. As orientações pastorais para aprofundar-mos nessa vocação serão transmitidas através do nosso Devocionário Diário de 2026, que trará subtemas mensais para a nossa reflexão e crescimento.
 
