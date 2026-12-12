@@ -18,7 +18,7 @@ const churchInfo = {
     term: "2025-2029"
   },
   synod: "Sínodo de Florianópolis",
-  presbytery: "Presbitério Litorâneo Sul Catarinense"
+  presbytery: "Presbitério Litorâneo Sul Catarinense!!!!!!"
 };
 
 const pastoralWord = `Amados irmãos da Igreja Presbiteriana de Imbituba,
